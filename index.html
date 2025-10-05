@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вязальный Гороскоп для Водолея</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(227, 255, 0, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 12px 32px;
+            border-radius: 50px;
+            border: 2px solid #e3ff00;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(227, 255, 0, 0.3);
+        }
+
+        .badge-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e3ff00;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(to right, #e3ff00, #ccff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #e3ff00;
+            font-size: 18px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            padding: 24px;
+            border-radius: 16px;
+            border: 2px solid #e3ff00;
+            box-shadow: 0 10px 15px rgba(227, 255, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px rgba(227, 255, 0, 0.4);
+        }
+
+        .card-teal {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+
+        .card-blue {
+            background: linear-gradient(135deg, #0f0f0f 0%, #252525 100%);
+        }
+
+        .card-purple {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        }
+
+        .card-amber {
+            background: linear-gradient(135deg, #2a2a00 0%, #3d3d00 100%);
+        }
+
+        .card-rose {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2f2f00 100%);
+        }
+
+        .card-emerald {
+            background: linear-gradient(135deg, #151515 0%, #303000 100%);
+        }
+
+        .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            background: rgba(227, 255, 0, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 6px rgba(227, 255, 0, 0.3);
+        }
+
+        .icon {
+            width: 36px;
+            height: 36px;
+            stroke: #e3ff00;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e3ff00;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border-radius: 16px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 4px solid #e3ff00;
+            box-shadow: 0 25px 50px rgba(227, 255, 0, 0.5);
+        }
+
+        .modal-header {
+            background: linear-gradient(to right, #e3ff00, #ccff00);
+            padding: 24px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .modal-icon-wrapper {
+            width: 56px;
+            height: 56px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-icon {
+            width: 32px;
+            height: 32px;
+            stroke: #000;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .close-btn {
+            background: rgba(0, 0, 0, 0.3);
+            border: none;
+            color: #000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .info-box {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 2px solid;
+        }
+
+        .info-box-teal {
+            background: #1a1a1a;
+            border-color: #e3ff00;
+        }
+
+        .info-box-indigo {
+            background: #151515;
+            border-color: #ccff00;
+        }
+
+        .info-box-purple {
+            background: #1f1f1f;
+            border-color: #e3ff00;
+        }
+
+        .info-box-yellow {
+            background: #2a2a00;
+            border-color: #e3ff00;
+        }
+
+        .info-box-rose {
+            background: #1a1a1a;
+            border-color: #e3ff00;
+        }
+
+        .info-box h4 {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 18px;
+            color: #e3ff00;
+        }
+
+        .info-box p {
+            line-height: 1.6;
+            color: #cccccc;
+        }
+
+        .white-box {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 6px rgba(227, 255, 0, 0.2);
+            border: 1px solid #3a3a3a;
+        }
+
+        .white-box h4 {
+            font-weight: bold;
+            color: #e3ff00;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .white-box p {
+            color: #cccccc;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .white-box .tip {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e3ff00;
+        }
+
+        .color-palette {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .color-swatch {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+            flex-shrink: 0;
+        }
+
+        .color-black {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        }
+
+        .color-acid {
+            background: linear-gradient(135deg, #e3ff00 0%, #ccff00 100%);
+        }
+
+        .color-gray {
+            background: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 100%);
+        }
+
+        .color-white {
+            background: #f5f5f5;
+            border: 2px solid #e3ff00;
+        }
+
+        .color-info p {
+            margin: 0;
+        }
+
+        .color-name {
+            font-weight: bold;
+            color: #e3ff00;
+        }
+
+        .color-desc {
+            font-size: 14px;
+            color: #999999;
+        }
+
+        .gradient-box {
+            background: linear-gradient(to right, #1a1a1a, #2a2a00);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #e3ff00;
+        }
+
+        .music-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .music-item {
+            background: #2a2a2a;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(227, 255, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid #3a3a3a;
+        }
+
+        .music-item:hover {
+            box-shadow: 0 4px 8px rgba(227, 255, 0, 0.3);
+            border-color: #e3ff00;
+        }
+
+        .music-item h5 {
+            font-weight: bold;
+            color: #e3ff00;
+            margin-bottom: 8px;
+        }
+
+        .music-item ul {
+            list-style: none;
+            font-size: 14px;
+            color: #cccccc;
+            line-height: 1.8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .footer-box {
+            background: rgba(227, 255, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            border: 2px solid #e3ff00;
+            box-shadow: 0 10px 15px rgba(227, 255, 0, 0.3);
+        }
+
+        .footer-title {
+            font-weight: bold;
+            font-size: 18px;
+            color: #e3ff00;
+            margin-bottom: 8px;
+        }
+
+        .footer-subtitle {
+            font-size: 14px;
+            color: #ccff00;
+            margin-bottom: 16px;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: #999999;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="badge">
+                <span class="badge-text">ВОДОЛЕЙ • ЧЁРНЫЙ • КРЮЧОК • ИНТЕРЬЕР</span>
+            </div>
+            <h1>Твой Вязальный Расклад</h1>
+            <p class="subtitle">Персональный гороскоп от звёзд и петель</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card card-teal" onclick="openModal('project')">
+                <div class="icon-wrapper">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M20 7h-4V5l-2-2h-4L8 5v2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM10 5h4v2h-4V5z"/>
+                    </svg>
+                </div>
+                <h3 class="card-title">Идеальный проект на осень</h3>
+            </div>
+
+            <div class="card card-blue" onclick="openModal('pattern')">
+                <div class="icon-wrapper">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h3 class="card-title">Узор мозаики для тебя</h3>
+            </div>
+
+            <div class="card card-purple" onclick="openModal('colors')">
+                <div class="icon-wrapper">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <circle cx="13.5" cy="6.5" r=".5"/>
+                        <circle cx="17.5" cy="10.5" r=".5"/>
+                        <circle cx="8.5" cy="7.5" r=".5"/>
+                        <circle cx="6.5" cy="11.5" r=".5"/>
+                        <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.21-.64-1.67-.08-.09-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/>
+                    </svg>
+                </div>
+                <h3 class="card-title">Цветовая гамма от звёзд</h3>
+            </div>
+
+            <div class="card card-amber" onclick="openModal('prediction')">
+                <div class="icon-wrapper">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                </div>
+                <h3 class="card-title">Предсказание до НГ</h3>
+            </div>
+
+            <div class="card card-rose" onclick="openModal('music')">
+                <div class="icon-wrapper">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                </div>
+                <h3 class="card-title">Плейлист для вязания</h3>
+            </div>
+
+            <div class="card card-emerald" onclick="openModal('designer')">
+                <div class="icon-wrapper">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </div>
+                <h3 class="card-title">Совет от дизайнера</h3>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-box">
+                <p class="footer-title">Пусть каждая петля приносит радость!</p>
+                <p class="footer-subtitle">Ваша инновационная энергия создаёт шедевры</p>
+                <div class="footer-copyright">© Вязать здорово | Магия узора | 2025</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Project -->
+    <div id="modalProject" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon-wrapper">
+                        <svg class="modal-icon" viewBox="0 0 24 24">
+                            <path d="M20 7h-4V5l-2-2h-4L8 5v2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM10 5h4v2h-4V5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="modal-title">Идеальный проект на осень</h3>
+                </div>
+                <button class="close-btn" onclick="closeModal('project')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-box info-box-teal">
+                    <h4>Для революционного Водолея</h4>
+                    <p>Ваша воздушная натура требует необычных проектов! Чёрный цвет с кислотно-жёлтыми акцентами — это ваш бунтарский манифест в интерьере.</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>1. Футуристичный плед-покрывало</h4>
+                    <p>Вяжите ультрасовременный плед 150×200 см в технике оверлей-мозаики. Чёрный фон с неоновыми кислотно-жёлтыми геометрическими вставками создаст атмосферу киберпанк-студии.</p>
+                    <p class="tip">Совет: используйте акриловую пряжу с матовым эффектом (250-300 м/100 г) для максимальной контрастности!</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>2. Набор авангардных подушек</h4>
+                    <p>Комплект из 3-4 подушек (50×50 см) в чёрно-жёлтой гамме с асимметричными узорами. Каждая подушка — уникальная, как и вы!</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>3. Дизайнерский вязаный пуф</h4>
+                    <p>Круглый или квадратный пуф 50×50 см в технике плотного вязания. Чёрная основа с жёлтыми полосами или геометрией — идеальное место для медитаций или работы на ноутбуке.</p>
+                    <p class="tip">Расход: около 700 г толстой трикотажной пряжи. Время работы: 2-3 недели.</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>4. Трикотажные корзины-органайзеры</h4>
+                    <p>Набор из 2-3 корзин разного размера (диаметр 20-30 см) из толстой трикотажной пряжи. Чёрные с жёлтыми ручками или наоборот — для хранения мелочей, косметики, гаджетов.</p>
+                    <p class="tip">Функционально и стильно! Подходит для рабочего стола или ванной комнаты.</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>5. Настенное панно в технике мозаики</h4>
+                    <p>Абстрактное панно 70×100 см с геометрическими узорами. Центральный арт-объект для гостиной в стиле лофт или минимализм.</p>
+                    <p class="tip">Креативная альтернатива картине! Вяжется отдельными квадратами и собирается в единую композицию.</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>6. Вязаные кашпо для растений</h4>
+                    <p>Комплект из 3-5 кашпо разной высоты (15-25 см) для суккулентов и кактусов. Чёрные с неоновой окантовкой — мини-сад в урбанистическом стиле!</p>
+                    <p class="tip">Водолеи любят живые растения — сочетайте технологичность с природой!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pattern -->
+    <div id="modalPattern" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon-wrapper">
+                        <svg class="modal-icon" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="modal-title">Узор мозаики для тебя</h3>
+                </div>
+                <button class="close-btn" onclick="closeModal('pattern')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-box info-box-indigo">
+                    <h4>Узоры для новатора</h4>
+                    <p>Водолеи не признают границ! Ваши узоры должны быть экспериментальными, смелыми и нарушающими правила.</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>Цифровой пиксель</h4>
+                    <p>Геометрические квадраты в стиле 8-бит графики. Чёрный + кислотно-жёлтый = эстетика ретро-футуризма. Идеально для техно-интерьера.</p>
+                    <p style="font-size: 14px; color: #e3ff00; font-style: italic;">Символизирует технологичность Водолея</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>Электрические зигзаги</h4>
+                    <p>Резкие угловатые линии, напоминающие молнии — ваш знак управляется Ураном, планетой электричества! Динамика в каждой петле.</p>
+                    <p style="font-size: 14px; color: #e3ff00; font-style: italic;">Отражает вашу бунтарскую энергию</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>Космическая решётка</h4>
+                    <p>Сложная сетчатая структура с хаотичными неоновыми вкраплениями. Создаёт эффект космической карты звёздного неба.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Colors -->
+    <div id="modalColors" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon-wrapper">
+                        <svg class="modal-icon" viewBox="0 0 24 24">
+                            <circle cx="13.5" cy="6.5" r=".5"/>
+                            <circle cx="17.5" cy="10.5" r=".5"/>
+                            <circle cx="8.5" cy="7.5" r=".5"/>
+                            <circle cx="6.5" cy="11.5" r=".5"/>
+                            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.21-.64-1.67-.08-.09-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="modal-title">Цветовая гамма от звёзд</h3>
+                </div>
+                <button class="close-btn" onclick="closeModal('colors')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-box info-box-purple">
+                    <h4>Чёрный и кислотный — твой манифест</h4>
+                    <p>Эта дерзкая комбинация отражает вашу неординарность. Чёрный — глубина космоса, кислотно-жёлтый — вспышка инноваций!</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>Идеальные сочетания</h4>
+                    <div class="color-palette">
+                        <div class="color-item">
+                            <div class="color-swatch color-black"></div>
+                            <div class="color-info">
+                                <p class="color-name">Чёрный базовый</p>
+                                <p class="color-desc">Основной цвет (70%)</p>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-swatch color-acid"></div>
+                            <div class="color-info">
+                                <p class="color-name">Кислотно-жёлтый</p>
+                                <p class="color-desc">Акценты (25%)</p>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-swatch color-gray"></div>
+                            <div class="color-info">
+                                <p class="color-name">Тёмно-серый</p>
+                                <p class="color-desc">Переходы (3%)</p>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-swatch color-white"></div>
+                            <div class="color-info">
+                                <p class="color-name">Белый / Серебристый</p>
+                                <p class="color-desc">Блики (2%)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gradient-box">
+                    <h4 style="color: #e3ff00; margin-bottom: 8px;">Пряжа для Водолея</h4>
+                    <p style="color: #cccccc; margin-bottom: 8px;"><strong>Для пледов:</strong> Акрил премиум-класса (YarnArt Jeans, Alize Cotton Gold) с насыщенными цветами</p>
+                    <p style="color: #cccccc;"><strong>Для подушек:</strong> Толстая матовая пряжа Drops Eskimo, Alize Lanagold Plus в чёрном и неоновом жёлтом</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Prediction -->
+    <div id="modalPrediction" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon-wrapper">
+                        <svg class="modal-icon" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3 class="modal-title">Предсказание до Нового года</h3>
+                </div>
+                <button class="close-btn" onclick="closeModal('prediction')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-box info-box-yellow">
+                    <h4>Что говорят звёзды?</h4>
+                    <p>Осень 2025 — время революции в вашем творчестве! Уран дарит вдохновение, а крючок станет инструментом для создания будущего.</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>Октябрь-Ноябрь</h4>
+                    <p><strong>Экспериментальная фаза:</strong> Начнёте с невероятным энтузиазмом! Свяжете 50% пледа или 3 подушки. Идеи будут рождаться быстрее петель!</p>
+                    <p style="font-size: 14px; color: #e3ff00;">Звёзды советуют: вяжите под электронную музыку в ночное время — ваши звёздные часы!</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>Декабрь</h4>
+                    <p><strong>Завершение цикла:</strong> Меркурий в гармонии с Ураном. К 15 декабря ваш киберпанк-плед шокирует всех гостей своей оригинальностью!</p>
+                    <p style="font-size: 14px; color: #e3ff00;">Бонус: друзья попросят научить их вязать — проведёте мастер-класс!</p>
+                </div>
+
+                <div style="background: linear-gradient(to right, #1a1a1a, #2a2a00); padding: 20px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #e3ff00;">
+                    <h4 style="color: #e3ff00; margin-bottom: 8px;">Магическое предсказание</h4>
+                    <p style="color: #cccccc; font-style: italic;">"К Новому году ваш дом станет арт-пространством благодаря чёрно-жёлтым шедеврам. Вы вдохновите окружающих на смелые эксперименты. 2026 год принесёт признание вашему таланту!"</p>
+                </div>
+
+                <div style="background: #2a2a00; padding: 16px; border-radius: 12px; border: 2px solid #e3ff00;">
+                    <p style="color: #e3ff00; font-weight: 600; text-align: center;">Ваш счастливый день для вязания: <span style="color: #ccff00;">среда и суббота</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Music -->
+    <div id="modalMusic" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon-wrapper">
+                        <svg class="modal-icon" viewBox="0 0 24 24">
+                            <path d="M9 18V5l12-2v13"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <circle cx="18" cy="16" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="modal-title">Плейлист для вязания</h3>
+                </div>
+                <button class="close-btn" onclick="closeModal('music')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-box info-box-rose">
+                    <h4>Музыка для прогрессивного Водолея</h4>
+                    <p>Вам нужны эксперименты! Электроника, инди, альтернатива — звуки, которые стимулируют креативность и нестандартное мышление.</p>
+                </div>
+
+                <div class="music-list">
+                    <div class="music-item">
+                        <h5>Для начала проекта (электронный импульс)</h5>
+                        <ul>
+                            <li>• IC3PEAK — Грустная сука, Смерти больше нет</li>
+                            <li>• Cream Soda — Никаких больше вечеринок</li>
+                            <li>• Tesla Boy — Dream Machine, Fantasy</li>
+                            <li>• The Chemical Brothers — Go, Block Rockin' Beats</li>
+                            <li>• Daft Punk — Harder Better Faster Stronger</li>
+                        </ul>
+                    </div>
+
+                    <div class="music-item">
+                        <h5>Для процесса (фокус + киберпанк-вайб)</h5>
+                        <ul>
+                            <li>• Shortparis — Страшно, Яблонный сад</li>
+                            <li>• Аигел — Пыяла, Татарин</li>
+                            <li>• Oxxxymiron — Где нас нет (instrumental)</li>
+                            <li>• Boards of Canada — Dayvan Cowboy</li>
+                            <li>• Tycho — Awake, Dive</li>
+                        </ul>
+                    </div>
+
+                    <div class="music-item">
+                        <h5>Для сложных узоров (концентрация)</h5>
+                        <ul>
+                            <li>• Луна — Грустный дэнс, Мне страшно</li>
+                            <li>• Комната культуры — Танцуй</li>
+                            <li>• Maribou State — Steal, Tongue</li>
+                            <li>• Jon Hopkins — Open Eye Signal</li>
+                            <li>• Moderat — A New Error</li>
+                        </ul>
+                    </div>
+
+                    <div class="music-item">
+                        <h5>Когда нужна энергия (драйв)</h5>
+                        <ul>
+                            <li>• Little Big — Uno, Skibidi</li>
+                            <li>• Монеточка — Каждый раз, 90</li>
+                            <li>• Prodigy — Smack My Bitch Up, Firestarter</li>
+                            <li>• Gorillaz — Feel Good Inc, Clint Eastwood</li>
+                            <li>• Massive Attack — Teardrop</li>
+                        </ul>
+                    </div>
+
+                    <div class="music-item">
+                        <h5>Альтернативный инди (настроение)</h5>
+                        <ul>
+                            <li>• Всё наоборот — Космос</li>
+                            <li>• Элли на маковом поле — Ничего не бойся</li>
+                            <li>• Утро — Весна, Пустота</li>
+                            <li>• Alt-J — Breezeblocks, Left Hand Free</li>
+                            <li>• Tame Impala — The Less I Know The Better</li>
+                        </ul>
+                    </div>
+
+                    <div class="music-item">
+                        <h5>Экспериментальное (для истинных Водолеев)</h5>
+                        <ul>
+                            <li>• БутусOв — Морская, Хрустальный мир</li>
+                            <li>• Дельфин — Весна, Серебро</li>
+                            <li>• FKA twigs — Two Weeks</li>
+                            <li>• Björk — Hyperballad, Army of Me</li>
+                            <li>• Radiohead — Paranoid Android, Karma Police</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(to right, #1a1a1a, #2a2a00); padding: 16px; border-radius: 12px; margin-top: 16px; border: 1px solid #e3ff00;">
+                    <p style="color: #e3ff00; font-weight: 600;">Совет: Миксуйте жанры! Создайте непредсказуемый плейлист — это подстегнёт вашу креативность!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Designer -->
+    <div id="modalDesigner" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon-wrapper">
+                        <svg class="modal-icon" viewBox="0 0 24 24">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="modal-title">Совет от дизайнера</h3>
+                </div>
+                <button class="close-btn" onclick="closeModal('designer')">×</button>
+            </div>
+            <div class="modal-body">
+                <div style="background: linear-gradient(to right, #2a2a00, #1a1a1a); padding: 16px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #e3ff00;">
+                    <p style="color: #e3ff00; font-weight: 600; font-size: 18px; margin-bottom: 8px;">Анна Алёшенькина, дизайнер интерьеров</p>
+                    <p style="color: #cccccc; font-style: italic; font-size: 14px;">Специализация: вязаный текстиль в современном интерьере</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>Чёрный + кислотный = новая эра дизайна</h4>
+                    <p style="margin-bottom: 12px;">"Эта комбинация — абсолютный тренд 2025! Чёрный с кислотно-жёлтым создаёт эффект киберпанка и одновременно отсылает к поп-арту. Для Водолеев, всегда на шаг впереди, это идеальный выбор."</p>
+                    <p>Сочетайте с металлическими акцентами (хром, сталь), бетонными поверхностями и неоновой подсветкой — получите интерьер из будущего!</p>
+                </div>
+
+                <div class="white-box">
+                    <h4>Контраст — ваше оружие</h4>
+                    <p style="margin-bottom: 12px;">"Вязаная мозаика крючком в этой гамме создаёт визуальный шок! Резкий переход от матового чёрного к неоновому жёлтому заставляет глаз «танцевать» по поверхности."</p>
+                    <div style="background: #1a1a1a; padding: 12px; border-radius: 8px; border: 1px solid #e3ff00;">
+                        <p style="color: #e3ff00; font-weight: 600; font-size: 14px;">Профи-совет: разместите вязаный плед на тёмном кожаном диване под холодным LED-светом — получите галерейный эффект!</p>
+                    </div>
+                </div>
+
+                <div class="white-box">
+                    <h4>Расстановка акцентов</h4>
+                    <ul style="list-style: none; color: #cccccc; line-height: 2;">
+                        <li><span style="color: #e3ff00;">▸</span> <strong>Гостиная:</strong> Плед на чёрном диване + жёлтые подушки + вязаный пуф</li>
+                        <li><span style="color: #e3ff00;">▸</span> <strong>Спальня:</strong> Покрывало у изножья кровати + панно над кроватью</li>
+                        <li><span style="color: #e3ff00;">▸</span> <strong>Рабочая зона:</strong> Пуф как подставка для ног + органайзеры на столе</li>
+                        <li><span style="color: #e3ff00;">▸</span> <strong>Лаунж-зона:</strong> Напольный пуф + корзины для журналов и книг</li>
+                        <li><span style="color: #e3ff00;">▸</span> <strong>Растения:</strong> Кашпо с суккулентами на подоконнике или стеллаже</li>
+                        <li><span style="color: #e3ff00;">▸</span> <strong>Стены:</strong> Настенное панно как главный арт-объект комнаты</li>
+                    </ul>
+                </div>
+
+                <div class="white-box">
+                    <h4>Многофункциональность — ключ к успеху</h4>
+                    <p style="margin-bottom: 12px;">"Водолеи ценят практичность. Вязаные корзины — не просто декор, а система хранения. Пуф — это и сиденье, и журнальный столик, и подставка. Кашпо — живая зелень в стильной упаковке."</p>
+                    <div style="background: #1a1a1a; padding: 12px; border-radius: 8px; border: 1px solid #e3ff00;">
+                        <p style="color: #e3ff00; font-weight: 600; font-size: 14px;">Лайфхак: вяжите модульно! Начните с малого (корзинка), затем подушки, потом пуф. Постепенно создадите единую коллекцию!</p>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(to right, #2a2a00, #1a1a1a); padding: 16px; border-radius: 12px; border: 2px solid #e3ff00;">
+                    <p style="color: #e3ff00; font-weight: bold; text-align: center;">"Не бойтесь экспериментов! Ваши руки создают не просто текстиль, а манифест индивидуальности!" — Анна А.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function playSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 432; // Частота Водолея - инновации
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch(e) {
+                console.log('Audio not supported');
+            }
+        }
+
+        function openModal(type) {
+            playSound();
+            const modalId = 'modal' + type.charAt(0).toUpperCase() + type.slice(1);
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            playSound();
+            const modalId = 'modal' + type.charAt(0).toUpperCase() + type.slice(1);
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
